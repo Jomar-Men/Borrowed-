@@ -318,3 +318,107 @@ h3{font-size:24px;line-height:1.15}
 .demand-list .bar{height:6px;background:var(--line);position:relative}
 .demand-list .bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ink)}
 @media (max-width:800px){.film{grid-template-columns:1fr}.film-media{max-width:340px;margin:0 auto}.demand-list li{grid-template-columns:150px 1fr}}
+
+/* ---------- Streetwear repositioning (Dec 2026) ---------- */
+html,body{overflow-x:clip}
+.hero-copy{min-width:0}
+.hero-stats{flex-wrap:wrap;row-gap:20px}
+.hero-stats dd small{font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--stone)}
+
+/* hero: local product tiles */
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:clamp(460px,46vw,660px);padding-bottom:34px}
+.hero-tile{position:relative;overflow:hidden;background:#fff;margin:0;min-height:0}
+.hero-tile-a{grid-row:1 / span 2}
+.hero-tile img{object-fit:contain;padding:8% 8% 22%;mix-blend-mode:multiply;transition:transform 1.2s ease}
+.hero-tile-b img,.hero-tile-c img{padding:8% 10% 30%}
+.hero-tile:hover img{transform:scale(1.03)}
+.hero-tile figcaption{position:absolute;left:18px;right:18px;bottom:16px;font-family:var(--serif);font-size:20px;line-height:1.15;display:flex;flex-direction:column}
+.hero-tile figcaption span{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--accent);margin-bottom:2px}
+.hero-tile figcaption b{font-family:var(--sans);font-weight:400;font-size:13px;margin-top:4px}
+.hero-tile figcaption b small{color:var(--stone);font-size:12px}
+.hero-tile figcaption s{color:var(--stone);margin-left:4px}
+.hero-tile-a figcaption{font-size:26px}
+.hero-grid .hero-caption{bottom:0}
+
+/* entry tiles with product photos */
+.entry-product{background:#fff}
+.entry-product img{object-fit:contain;padding:10% 10% 26%;mix-blend-mode:multiply}
+.entry-product::after{background:linear-gradient(180deg,transparent 55%,rgba(14,12,10,.85))}
+
+/* film: what's in the fit */
+.edit-list{list-style:none;padding:0;margin:0}
+.edit-list li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.edit-list li:last-child{border-bottom:1px solid var(--line)}
+.edit-list li span:last-child{font-family:var(--serif);font-size:18px;white-space:nowrap}
+.edit-list s{font-family:var(--sans);font-size:12px;color:var(--stone);margin-left:6px}
+
+/* watch room band */
+.watch-band{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(72px,9vw,128px) var(--pad);background:#0E0C0A;color:var(--bone)}
+.watch-band h2 em{color:#C9C3BB}
+.watch-band-copy p:not(.eyebrow){color:#B8AEA2;margin:24px 0 36px;max-width:32em}
+.watch-band-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.watch-tile{display:flex;flex-direction:column;background:#16130F;border:1px solid #2E2923;padding:0 0 18px;transition:border-color .25s}
+.watch-tile:hover{border-color:#5A5249}
+.watch-tile img{aspect-ratio:1;height:auto;background:#fff;object-fit:contain;padding:10%}
+.watch-tile span{padding:0 16px}
+.wt-brand{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#D9B9A6;font-weight:500;margin-top:16px}
+.wt-name{font-family:var(--serif);font-size:22px;line-height:1.15;margin-top:4px}
+.wt-price{font-size:14px;margin-top:6px}
+.wt-price small{color:#857C71}
+
+/* trust */
+.trust{padding:clamp(72px,9vw,128px) var(--pad);background:var(--paper);border-bottom:1px solid var(--line)}
+.trust-head{max-width:720px;margin-bottom:44px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.trust-item{padding:32px 28px 8px 0;border-right:1px solid var(--line);margin-right:28px}
+.trust-item:last-child{border-right:0;margin-right:0}
+.trust-n{display:block;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--stone);margin-bottom:14px}
+.trust-item p{color:var(--stone);margin-top:10px;font-size:15px}
+
+/* dress-up edit (secondary) */
+.dressup{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(72px,9vw,128px) var(--pad)}
+.dressup-media{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dressup-media figure{aspect-ratio:3/4;background:#fff;overflow:hidden;margin:0}
+.dressup-media img{object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.dressup-copy h2{margin-bottom:22px}
+.dressup-copy h2 em{color:var(--ink-2)}
+.dressup-copy>p:not(.eyebrow){color:var(--ink-2);max-width:32em;margin-bottom:36px}
+.dressup .hero-actions{gap:14px}
+
+@media (max-width:1100px){
+  .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust-item:nth-child(2){border-right:0;margin-right:0}
+  .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:900px){
+  .hero-grid{height:118vw;max-height:620px}
+  .watch-band,.dressup{grid-template-columns:1fr}
+  .dressup-copy{order:-1}
+}
+@media (max-width:600px){
+  .watch-band-grid{grid-template-columns:1fr 1fr}
+  .watch-band-grid .watch-tile:last-child{display:none}
+  .trust-grid{grid-template-columns:1fr}
+  .trust-item{border-right:0;margin-right:0;padding-right:0}
+  .trust-item+.trust-item{border-top:1px solid var(--line)}
+  .hero-tile figcaption{left:12px;right:12px;bottom:10px;font-size:16px}
+  .hero-tile-a figcaption{font-size:20px}
+  .hero-tile figcaption b{font-size:12px}
+  .hero-grid{gap:8px}
+  .hero-actions{gap:14px 22px}
+  .demand-list li{grid-template-columns:1fr}
+}
+h2{text-wrap:balance}
+.hero-h1{font-size:clamp(44px,6.1vw,96px)}
+.hero-h1 span,.hero-h1 em{display:inline-block;white-space:nowrap}
+.entry-product::after{display:none}
+.entry-product .entry-label{color:var(--ink)}
+.entry-product .entry-label small{color:var(--stone)}
+@media (max-width:600px){.math-row{flex-direction:column;gap:18px}.math-vs{font-size:22px}}
+.grid .card{align-self:start}
+@media (max-width:600px){
+  .tabs,.shop .brand-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar,.shop .brand-row::-webkit-scrollbar{display:none}
+  .tab,.brand-chip{flex:0 0 auto;white-space:nowrap}
+  .shop .brand-row{padding-bottom:2px}
+}

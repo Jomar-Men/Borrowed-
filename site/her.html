@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Her — Borrowed</title>
-<meta name="description" content="Rent designer formalwear and luxury streetwear for formals, career fairs, interviews, grad photos and nights out — for a fraction of retail. Reserve your look for Spring 2027.">
-<meta property="og:title" content="Borrowed — Designer looks for the nights that matter">
-<meta property="og:description" content="Designer formalwear and tailoring for students, from $35 for four days. Reserve your look for Spring 2027.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1771620955230-6a730e187158?w=1200&h=630&fit=crop&q=80">
+<title>For Her — Chrome Hearts, Sp5der & designer heels | Borrowed</title>
+<meta name="description" content="Rent grail streetwear for her: Chrome Hearts silver, Sp5der, Denim Tears, Amiri, designer heels and sneakers — four days at about 4% of retail. Reserve free for Spring 2027.">
+<meta property="og:title" content="For Her — Chrome Hearts, Sp5der & designer heels | Borrowed">
+<meta property="og:description" content="Luxury streetwear and watch rental. Chrome Hearts, Sp5der, Rolex, AP and more for four days at a fraction of retail. Reserve free for Spring 2027.">
+<meta property="og:image" content="https://borrowed-rentals.netlify.app/images/chrome-hearts-horseshoe-hoodie.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#16130F">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -48,16 +48,16 @@
 
 <main>
   <!-- FOR HER -->
-  <section class="shop shop-her" id="her">
+  <section class="shop shop-her" id="her" data-default-mode="pieces">
     <div class="shop-head">
       <div>
         <p class="eyebrow">Collection 01</p>
         <h2>For Her</h2>
-        <p class="section-sub">Couture gowns, sharp suiting, Chrome Hearts silver and the heels, boots and sneakers to finish it.</p>
+        <p class="section-sub">Chrome Hearts silver, Sp5der, Denim Tears and Amiri, plus the heels, boots and sneakers to finish it — and gowns for when the invite says black tie.</p>
       </div>
       <div class="mode-toggle" role="group" aria-label="How to shop">
-        <button type="button" class="mode is-active" data-mode="looks" aria-pressed="true">Shop the Collection</button>
-        <button type="button" class="mode" data-mode="pieces" aria-pressed="false">Shop by Piece</button>
+        <button type="button" class="mode" data-mode="looks" aria-pressed="false">Shop the Collection</button>
+        <button type="button" class="mode is-active" data-mode="pieces" aria-pressed="true">Shop by Piece</button>
       </div>
     </div>
     <div class="tabs" data-role="tabs"></div>
@@ -84,13 +84,13 @@
 <footer class="footer">
   <div class="footer-brand">
     <span class="brand">Borrowed</span>
-    <p>Designer looks for the nights that matter.</p>
+    <p>Wear the grail. Skip the receipt.</p>
   </div>
   <div class="footer-cols">
     <div><h4>Shop</h4><a href="/him">For Him</a><a href="/her">For Her</a><a href="/watches">Watches</a><a href="/him#pieces" data-goto="him:pieces">Shop by Piece</a></div>
-    <div><h4>Borrowed</h4><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a href="https://instagram.com/" rel="noopener" target="_blank">Instagram</a></div>
+    <div><h4>Borrowed</h4><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a href="https://www.instagram.com/borrowed.rentals.co/" rel="noopener" target="_blank">Instagram</a></div>
   </div>
-  <p class="footer-fine">© 2026 Borrowed. A student venture at Rider University, currently in pre-launch — reservations are free and non-binding, and no payment is collected. Photography via Unsplash. Brand names are listed only to describe the pieces we plan to source — Borrowed is not affiliated with or endorsed by Chrome Hearts, Sp5der, Denim Tears, Amiri, Rolex, Audemars Piguet, Patek Philippe, Cartier or any other brand named on this site.</p>
+  <p class="footer-fine">© 2026 Borrowed. Currently in pre-launch — reservations are free and non-binding, and no payment is collected. Editorial photography via Unsplash. Brand names are listed only to describe the pieces we plan to source — Borrowed is not affiliated with or endorsed by Chrome Hearts, Sp5der, Denim Tears, Amiri, Rick Owens, Balenciaga, Rolex, Audemars Piguet, Patek Philippe, Cartier or any other brand named on this site.</p>
 </footer>
 
 <!-- RESERVE DIALOG -->
@@ -111,9 +111,9 @@
         <div class="field"><label for="fDate">Date you need it</label><input id="fDate" name="eventDate" type="date" min="2027-01-15" max="2027-12-31" required><small class="hint">Rentals start Spring 2027 (from Jan 15).</small></div>
         <div class="field-row">
           <div class="field"><label for="fEvent">What's it for?</label>
-            <select id="fEvent" name="eventType" required><option value="">Select</option><option>Formal / Gala</option><option>Career Fair</option><option>Interview</option><option>Graduation Photos</option><option>Concert / Night Out</option><option>Content Shoot</option><option>Other</option></select></div>
+            <select id="fEvent" name="eventType" required><option value="">Select</option><option>Concert / Night Out</option><option>Content Shoot</option><option>Formal / Gala</option><option>Interview</option></select></div>
           <div class="field"><label for="fHeard">How did you hear about us? (optional)</label>
-            <select id="fHeard" name="heardAbout"><option value="">Select</option><option>Instagram</option><option>TikTok</option><option>Friend</option><option>Campus flyer</option><option>Google</option><option>Other</option></select></div>
+            <select id="fHeard" name="heardAbout"><option value="">Select</option><option>Instagram</option><option>TikTok</option><option>Friend</option><option>Google</option><option>Other</option></select></div>
         </div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-block" type="submit" id="reserveBtn">Reserve — free</button>

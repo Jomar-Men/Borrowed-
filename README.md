@@ -40,7 +40,8 @@ Google Analytics 4 (G-0BJMXHXVPB) ──┴──► Business dashboard
 | `marketing/instagram/` | The 9 grid posts in posting order, the story ad, and every caption (`captions.md`) |
 | `marketing/brand/` | Profile picture |
 | `marketing/reel/` | Reel end card and the Higgsfield shot list |
-| `docs/` | Pitch deck and the photo filename list |
+| `docs/` | Investor pitch deck (`Borrowed-Investor-Pitch.pptx`), earlier pitch deck, photo filename list |
+| `docs/investor/` | 12-month financial model (`model.py` → `model.json`) and the full speaker script |
 
 ## Deploying
 
@@ -59,4 +60,4 @@ The form needs one environment variable in Netlify: `AIRTABLE_WEBHOOK_URL`
 
 ## Disclaimer
 
-Student project. Brand names describe pieces the business plans to source; Borrowed is not affiliated with or endorsed by any brand named here.
+Pre-launch venture. Brand names describe pieces the business plans to source; Borrowed is not affiliated with or endorsed by any brand named here.

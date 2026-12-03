@@ -217,7 +217,7 @@
 
   const lookCard = (l) => `
     <button class="card" type="button" data-key="${l.key}" aria-label="${l.name}, ${fmt(l.rent)} for 4 days. Reserve">
-      <div class="card-img"><img src="${IMG(l.img, 700)}" alt="${l.desc}" loading="lazy"><span class="card-tag">${l.c}</span><span class="card-cta">Reserve this look</span></div>
+      <div class="card-img"><img src="${IMG(l.img, 700)}" alt="${l.desc}" loading="lazy"><span class="card-tag">${occLabel(l.c)}</span><span class="card-cta">Reserve this look</span></div>
       <div class="card-meta"><span class="card-name">${l.name}</span><span class="card-price">${fmt(l.rent)}<s>${fmt(l.retail)}</s></span></div>
       <p class="card-desc">${l.desc}</p>
     </button>`;
@@ -229,10 +229,14 @@
     </button>`;
 
   // ---------------------------------------------------------------- SHOPS (For Him / For Her)
-  const OCCASIONS = ["Formal", "Interview-Ready", "Grad Photos", "Streetwear"];
+  // Display order of occasions. Values are sent to Airtable as-is (Single select) — never rename them.
+  const OCCASIONS = ["Streetwear", "Formal", "Interview-Ready", "Grad Photos"];
+  // Display-only labels; the data value (l.c) is unchanged.
+  const OCCASION_LABEL = { "Grad Photos": "Golden Hour" };
+  const occLabel = (c) => OCCASION_LABEL[c] || c;
   const CATS = {
-    him: ["Suit Jackets", "Tops & Outerwear", "Denim & Bottoms", "Footwear", "Jewelry & Accessories"],
-    her: ["Dresses & Skirts", "Tops & Outerwear", "Denim & Bottoms", "Footwear", "Jewelry & Accessories"],
+    him: ["Tops & Outerwear", "Jewelry & Accessories", "Denim & Bottoms", "Footwear", "Suit Jackets"],
+    her: ["Tops & Outerwear", "Jewelry & Accessories", "Denim & Bottoms", "Footwear", "Dresses & Skirts"],
   };
   const forG = (arr, g) => arr.filter((x) => x.g === g || x.g === "uni");
   const shops = {};
@@ -240,17 +244,18 @@
   const mountShop = (g) => {
     const root = document.getElementById(g);
     if (!root) return;
-    const st = { mode: "looks", filter: "all", brand: null };
+    const st = { mode: root.dataset.defaultMode || "looks", filter: "all", brand: null };
     shops[g] = st;
     const tabs = $("[data-role=tabs]", root), brands = $("[data-role=brands]", root), grid = $("[data-role=grid]", root);
-    const looks = forG(LOOKS, g).filter((l) => g === "him" ? true : l.c !== "Streetwear");
-    const pieces = forG(PIECES, g);
+    const looks = forG(LOOKS, g).filter((l) => g === "him" ? true : l.c !== "Streetwear")
+      .sort((a, b) => OCCASIONS.indexOf(a.c) - OCCASIONS.indexOf(b.c));
+    const pieces = forG(PIECES, g).sort((a, b) => CATS[g].indexOf(a.cat) - CATS[g].indexOf(b.cat));
 
     const render = () => {
       root.querySelectorAll("[data-mode]").forEach((b) => { const on = b.dataset.mode === st.mode; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on); });
       const opts = st.mode === "looks" ? OCCASIONS.filter((o) => looks.some((l) => l.c === o)) : CATS[g];
       tabs.innerHTML = [`<button class="tab${st.filter === "all" ? " is-active" : ""}" data-f="all">${st.mode === "looks" ? "All looks" : "All pieces"}</button>`]
-        .concat(opts.map((o) => `<button class="tab${st.filter === o ? " is-active" : ""}" data-f="${o}">${o}</button>`)).join("");
+        .concat(opts.map((o) => `<button class="tab${st.filter === o ? " is-active" : ""}" data-f="${o}">${st.mode === "looks" ? occLabel(o) : o}</button>`)).join("");
       if (st.mode === "pieces") {
         const bs = [...new Set(pieces.filter((p) => p.brand !== "Designer tailoring").map((p) => p.brand))];
         brands.hidden = false;
@@ -332,7 +337,7 @@
   const renderSizes = (parts) => {
     $("#sizeFields").innerHTML = parts.map(([part, kind], i) => {
       if (kind === "one") return `<div class="part"><p class="hint"><b>${part}:</b> one size, adjustable. No size needed.</p></div>`;
-      if (kind === "watch") return `<div class="part"><p class="hint">Bracelet is sized to your wrist before it ships — no size needed. Watches require a refundable security hold at pickup.</p></div>`;
+      if (kind === "watch") return `<div class="part"><p class="hint">Bracelet is sized to your wrist before it ships — no size needed. Watches require a refundable security hold and ID check at checkout.</p></div>`;
       const S = SIZE_SYSTEMS[kind];
       const controls = S.pair
         ? `<div class="pair">${sel("p" + i + "a", S.pair.a[1], S.pair.a[0])}<span class="x">×</span>${sel("p" + i + "b", S.pair.b[1], S.pair.b[0])}</div>`
@@ -360,7 +365,7 @@
     const img = $("#rImg"), rArt = $("#rArt");
     if (item.img) { img.hidden = false; rArt.hidden = true; img.src = IMG(item.img, 900); img.alt = item.desc; }
     else { img.hidden = true; rArt.hidden = false; rArt.innerHTML = art(item); }
-    const where = item.type === "watch" ? "Watches" : [SECTION[g], item.type === "look" ? item.c : item.cat].filter(Boolean).join(" · ");
+    const where = item.type === "watch" ? "Watches" : [SECTION[g], item.type === "look" ? occLabel(item.c) : item.cat].filter(Boolean).join(" · ");
     $("#rCollection").textContent = where;
     $("#reserveTitle").textContent = item.name;
     $("#rDesc").textContent = item.desc + (item.ref ? " Ref. " + item.ref + "." : "");
@@ -376,7 +381,7 @@
       : "<b>Single piece</b> — you get just this item.";
     renderSizes(currentParts);
     const ev = $("#fEvent");
-    if (item.type === "look") ev.value = { Formal: "Formal / Gala", "Interview-Ready": "Interview", "Grad Photos": "Graduation Photos", Streetwear: "Concert / Night Out" }[item.c] || "";
+    if (item.type === "look") ev.value = { Formal: "Formal / Gala", "Interview-Ready": "Interview", "Grad Photos": "Content Shoot", Streetwear: "Concert / Night Out" }[item.c] || "";
     else if (item.swatch || item.type === "watch") ev.value = "Formal / Gala";
     else ev.value = "Concert / Night Out";
     dlg.showModal();
