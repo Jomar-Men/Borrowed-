@@ -385,6 +385,7 @@
     else if (item.swatch || item.type === "watch") ev.value = "Formal / Gala";
     else ev.value = "Concert / Night Out";
     dlg.showModal();
+    document.dispatchEvent(new CustomEvent("borrowed:open", { detail: item }));
     track("view_item", { item_name: item.name, item_category: item.type === "look" ? item.c : item.cat, item_brand: item.brand || "", value: item.rent, currency: "USD" });
   };
   dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
@@ -414,6 +415,7 @@
       track("generate_lead", { item_name: current.name, item_category: collection, value: current.rent, currency: "USD" });
       track("reserve_look", { item_name: current.name, item_category: collection });
       $("#dLook").textContent = current.name;
+      document.dispatchEvent(new CustomEvent("borrowed:reserved", { detail: current }));
       $("#reserveFormWrap").hidden = true;
       $("#reserveDone").hidden = false;
     } catch (err) {
@@ -421,8 +423,12 @@
     } finally { btn.disabled = false; btn.textContent = "Reserve — free"; }
   });
 
+  // Shared with assist.js (stylist, account, favorites)
+  window.Borrowed = { ITEMS, LOOKS, PIECES, WATCHES, open, fmt, IMG, art, track, utm, occLabel };
+  document.dispatchEvent(new CustomEvent("borrowed:ready"));
+
   // Email signup
-  $("#signupForm").addEventListener("submit", async (e) => {
+  $("#signupForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = $("#signupEmail").value.trim();
     const msg = $("#signupMsg");

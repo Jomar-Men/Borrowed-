@@ -1,0 +1,16 @@
+{
+  "campaign": "2026-12-collection-01",
+  "subject": "Collection 01: the first look",
+  "preheader": "Chrome Hearts, Rick Owens and a Rolex for the weekend. Reserve free.",
+  "heading": "Collection 01, first look.",
+  "paragraphs": [
+    "Sixty-two pieces and twenty-five watches, all authenticated, cleaned and ready for four days at a time. Three to start with.",
+    "Reserving is free and non-binding. Early reservations get 20% off their first rental when we open in Spring 2027."
+  ],
+  "items": [
+    { "brand": "Chrome Hearts", "name": "Cross Patch Jeans", "rent": 95, "retail": 3200 },
+    { "brand": "Rick Owens", "name": "Bozo Tractor Boots", "rent": 65, "retail": 1900 },
+    { "brand": "Rolex", "name": "GMT-Master II \"Pepsi\"", "rent": 225, "retail": 22000 }
+  ],
+  "cta": { "label": "Reserve your fit", "path": "/him" }
+}
